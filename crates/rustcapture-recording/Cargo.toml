@@ -1,0 +1,10 @@
+[package]
+name = "rustcapture-recording"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+regex = { workspace = true }
+rustcapture-core = { path = "../rustcapture-core" }
+serde = { workspace = true }

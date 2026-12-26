@@ -1,0 +1,13 @@
+[package]
+name = "rustcapture-ocr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+image = { workspace = true }
+rustcapture-core = { path = "../rustcapture-core" }
+serde = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true }

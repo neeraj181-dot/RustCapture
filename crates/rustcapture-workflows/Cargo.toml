@@ -1,0 +1,20 @@
+[package]
+name = "rustcapture-workflows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+image = { workspace = true }
+rustcapture-capture = { path = "../rustcapture-capture" }
+rustcapture-core = { path = "../rustcapture-core" }
+rustcapture-image = { path = "../rustcapture-image" }
+rustcapture-ocr = { path = "../rustcapture-ocr" }
+rustcapture-storage = { path = "../rustcapture-storage" }
+rustcapture-uploaders = { path = "../rustcapture-uploaders" }
+serde = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
