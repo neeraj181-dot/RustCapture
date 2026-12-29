@@ -299,7 +299,9 @@ fn bitblt_capture(
         if blt_res.is_ok() && !bits_ptr.is_null() {
             let src = std::slice::from_raw_parts(bits_ptr as *const u8, byte_len);
             // Convert BGRA -> RGBA and force opaque alpha (matches ShareX PixelBuffer.FromBgra)
-            for (dst_chunk, src_chunk) in rgba.chunks_exact_mut(4).zip(src.chunks_exact(4)) {
+            let (dst_pixels, _) = rgba.as_chunks_mut::<4>();
+            let (src_pixels, _) = src.as_chunks::<4>();
+            for (dst_chunk, src_chunk) in dst_pixels.iter_mut().zip(src_pixels) {
                 dst_chunk[0] = src_chunk[2];
                 dst_chunk[1] = src_chunk[1];
                 dst_chunk[2] = src_chunk[0];
