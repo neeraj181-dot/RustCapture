@@ -15,18 +15,20 @@ async fn end_to_end_capture_workflow_image_edit_and_history() {
     let paths = AppPaths::from_roots(&root.join("cfg"), &root.join("data")).unwrap();
     let settings_store = SettingsStore::load_or_default(&paths.settings_file).unwrap();
 
-    let mut cfg = AppSettings::default();
-    cfg.screenshots_dir = root.join("shots").to_string_lossy().to_string();
-    cfg.file_name_pattern = "Test_%widthx%height_%i".to_string();
-    cfg.subfolder_pattern = "batch".to_string();
-    cfg.image_format = OutputImageFormat::Png;
+    let cfg = AppSettings {
+        screenshots_dir: root.join("shots").to_string_lossy().to_string(),
+        file_name_pattern: "Test_%widthx%height_%i".to_string(),
+        subfolder_pattern: "batch".to_string(),
+        image_format: OutputImageFormat::Png,
+        ..Default::default()
+    };
     settings_store.save(cfg.clone()).unwrap();
 
     let history_store = HistoryStore::open(&paths.history_db).unwrap();
 
     // Synthetic 64x48 RGBA capture frame
     let mut rgba = vec![0u8; 64 * 48 * 4];
-    for px in rgba.chunks_exact_mut(4) {
+    for px in rgba.as_chunks_mut::<4>().0 {
         px.copy_from_slice(&[30, 120, 210, 255]);
     }
     let frame = CaptureFrame {
